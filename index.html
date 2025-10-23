@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>TexGen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="preconnect" href="https://api.openai.com"/>
+    <link rel="stylesheet" href="style.css"/>
+    <!-- Three.js (for stage 3 3D viewer) -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.160.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://unpkg.com/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/GLTFLoader.js"></script>
+
+</head>
+<body>
+<header class="app-header">
+    <div class="brand">
+        <div class="title">TexGen</div>
+    </div>
+    <nav class="nav">
+        <button class="linkish" data-route="stage1.html">Stage 1</button>
+        <button class="linkish" data-route="stage2.html">Stage 2</button>
+        <button class="linkish" data-route="stage3.html">Stage 3</button>
+    </nav>
+    <div class="header-tools">
+        <input id="openaiKeyInput" type="password" placeholder="OpenAI API Key"/>
+        <input id="rodinKeyInput" type="password" placeholder="Rodin API Key"/>
+        <button id="saveKeyBtn" class="btn">Use Keys</button>
+    </div>
+
+</header>
+
+<main class="container">
+    <div id="stageHost" class="card"></div>
+</main>
+
+<footer class="app-footer">
+    <span></span>
+</footer>
+
+<script src="app.js"></script>
+<script src="stage3.js"></script>
+</body>
+</html>

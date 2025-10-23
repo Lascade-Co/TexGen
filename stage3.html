@@ -1,0 +1,66 @@
+<section>
+  <h2 class="section-title">3) Texture generation (Rodin)</h2>
+
+  <!-- Reference images manager -->
+  <div class="card" style="margin-bottom:16px;">
+    <h3 style="margin-top:0;">Reference images</h3>
+    <p class="hint">Add one or more PNG/JPG images to use as texture references. You can remove or add more anytime.</p>
+
+    <div class="ref-actions">
+      <input id="refFilePicker" type="file" accept="image/png,image/jpeg,image/jpg" multiple style="display:none;" />
+      <button id="addRefsBtn" class="btn btn-secondary" type="button">Add images</button>
+      <button id="importFromStage2Btn" class="linkish" type="button" style="display:none;">Import from Stage 2</button>
+      <span id="refStatus" class="status"></span>
+    </div>
+
+    <div id="refGrid" class="ref-grid"></div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <label class="label">3D Model (.glb, ≤10 MB)</label>
+      <input id="glbInput" type="file" accept=".glb" />
+      <div class="hint">We’ll render this with the texture returned by Rodin.</div>
+    </div>
+    <div>
+      <label class="label">Material</label>
+      <select id="rodinMaterial">
+        <option value="Shaded" selected>Shaded</option>
+        <option value="PBR">PBR</option>
+      </select>
+
+      <label class="label" style="margin-top:10px;">Resolution</label>
+      <select id="rodinResolution">
+        <option value="High" selected>High</option>
+        <option value="Basic">Basic</option>
+      </select>
+
+      <label class="label" style="margin-top:10px;">Geometry file format</label>
+      <select id="rodinGeomFmt">
+        <option value="glb" selected>glb</option>
+        <option value="usdz">usdz</option>
+        <option value="fbx">fbx</option>
+        <option value="obj">obj</option>
+        <option value="stl">stl</option>
+      </select>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label class="label">Reference scale (opt)</label>
+          <input id="rodinRefScale" type="number" step="0.01" min="0" placeholder="e.g., 1.0" />
+        </div>
+        <div>
+          <label class="label">Seed (opt)</label>
+          <input id="rodinSeed" type="number" min="0" max="65535" placeholder="random" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="startRodinBtn" class="btn">Start Texture Generation</button>
+    <span id="s3Status" class="status"></span>
+  </div>
+
+  <div id="jobsGrid" class="jobs-grid"></div>
+</section>
